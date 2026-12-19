@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow – Collaborative Sprint & Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>TaskFlow <span>Sprint &amp; Kanban Workspace</span></h1>
+  </header>
+
+  <main class="container">
+    <!-- Add task -->
+    <form id="task-form" class="panel form-row">
+      <input id="task-title" type="text" placeholder="New task title..." maxlength="80" required />
+      <select id="task-priority" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button type="submit" class="btn primary">Add Task</button>
+    </form>
+
+    <!-- Toolbar: search, filter, import, clear -->
+    <section class="panel toolbar">
+      <input id="search" type="search" placeholder="🔍 Search tasks by title..." aria-label="Search tasks" />
+      <select id="priority-filter" aria-label="Filter by priority">
+        <option value="all">All priorities</option>
+        <option value="high">High only</option>
+        <option value="medium">Medium only</option>
+        <option value="low">Low only</option>
+      </select>
+      <button id="import-btn" class="btn">Import sample tasks</button>
+      <button id="clear-btn" class="btn danger">Clear board</button>
+    </section>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <!-- Board -->
+    <section class="board">
+      <div class="column" data-status="todo">
+        <h2>To Do <span class="count" id="count-todo">0</span></h2>
+        <div class="cards" id="list-todo"></div>
+      </div>
+      <div class="column" data-status="inprogress">
+        <h2>In Progress <span class="count" id="count-inprogress">0</span></h2>
+        <div class="cards" id="list-inprogress"></div>
+      </div>
+      <div class="column" data-status="done">
+        <h2>Done <span class="count" id="count-done">0</span></h2>
+        <div class="cards" id="list-done"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
