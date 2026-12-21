@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow: Sprint and Kanban Workspace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>TaskFlow</h1>
+  <p>Collaborative sprint and Kanban workspace</p>
+  <label for="progress" id="progressText">0% done</label>
+  <progress id="progress" max="100" value="0"></progress>
+</header>
+<main>
+  <form id="taskForm">
+    <input id="title" aria-label="Task title" placeholder="New task" required maxlength="100">
+    <select id="priority" aria-label="Priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+    <input id="due" type="date" aria-label="Due date">
+    <button>Add task</button>
+  </form>
+  <div class="tools">
+    <input id="search" type="search" aria-label="Search tasks" placeholder="Search tasks">
+    <select id="filter" aria-label="Filter by priority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+    <button id="import" type="button">Import samples</button>
+    <button id="clear" type="button">Clear board</button>
+  </div>
+  <p id="message" role="status"></p>
+  <div id="board"></div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
